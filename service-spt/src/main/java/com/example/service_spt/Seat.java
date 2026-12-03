@@ -29,5 +29,29 @@ public Seat(String id, String name, int capacity,SeatType seatType, SeatStatus s
         this.status = status;
 }
 
+ public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public SeatType getSeatType() {
+        return seatType;
+    }
+
+    public SeatStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(SeatStatus status) {
+        this.status = status;
+    }
 }
+
     

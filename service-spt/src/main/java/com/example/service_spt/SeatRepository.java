@@ -44,6 +44,23 @@ public class SeatRepository {
             Seat.SeatStatus.RESERVED
         ));
     }
+    
+    public List<Seat> findAll() {
+        return new ArrayList<>(seats);
+    }
+
+    public List<Seat> findAvailableSeats() {
+
+        List<Seat> availableSeats = new ArrayList<>();
+
+        for (Seat seat : seats) {
+            if (seat.getStatus() == Seat.SeatStatus.AVAILABLE) {
+                availableSeats.add(seat);
+            }
+        }
+
+        return availableSeats;
+    }
 
 }
 
