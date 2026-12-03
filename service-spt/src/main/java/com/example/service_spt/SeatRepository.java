@@ -5,6 +5,8 @@ import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 
 @Repository
 public class SeatRepository {
@@ -44,7 +46,7 @@ public class SeatRepository {
             Seat.SeatStatus.RESERVED
         ));
     }
-    
+
     public List<Seat> findAll() {
         return new ArrayList<>(seats);
     }
@@ -60,6 +62,17 @@ public class SeatRepository {
         }
 
         return availableSeats;
+    }
+
+     public Optional<Seat> findById(String id) {
+
+        for (Seat seat : seats) {
+            if (seat.getId().equals(id)) {
+                return Optional.of(seat);
+            }
+        }
+
+        return Optional.empty();
     }
 
 }
