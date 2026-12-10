@@ -22,4 +22,18 @@ public class SeatService {
         return seatRepository.findAvailableSeats();
     }
 
+    public List<Seat> findSeatsForPeople(int people) {
+
+        if (people <= 0) {
+            return List.of();
+        }
+
+        return seatRepository.findAvailableSeats()
+                .stream()
+                .filter(seat -> seat.getCapacity() >= people)
+                .sorted((seat1, seat2) ->
+                    Integer.compare(seat1.getCapacity(),seat2.getCapacity())
+                )
+                .toList();
+    }
 }
