@@ -36,4 +36,20 @@ public class SeatService {
                 )
                 .toList();
     }
+
+    public boolean changeSeatStatus(
+            String seatId,
+            Seat.SeatStatus status) {
+
+        Optional<Seat> seatOptional =
+                seatRepository.findById(seatId);
+
+        if (seatOptional.isEmpty() || status == null) {
+            return false;
+        }
+
+        seatOptional.get().setStatus(status);
+
+        return true;
+    }
 }
