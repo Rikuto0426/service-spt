@@ -75,5 +75,19 @@ public class SeatRepository {
         return Optional.empty();
     }
 
+     public boolean updateStatus(
+            String id,
+            Seat.SeatStatus status) {
+
+        Optional<Seat> seatOptional = findById(id);
+
+        if (seatOptional.isEmpty()) {
+            return false;
+        }
+
+        seatOptional.get().setStatus(status);
+        return true;
+    }
+
 }
 
